@@ -1,4 +1,4 @@
-import {expect,test} from 'vitest';
+import {expect,test,vi} from 'vitest';
 import {KeyLifecycle} from './model.ts';
 test('rotation does not change old ciphertext; actual attacker decrypt still succeeds after re-encryption and retirement',async()=>{
  const s=new KeyLifecycle();await s.prepare();const old=s.records[0]!.ciphertext.slice();await s.rotate();
@@ -38,4 +38,36 @@ test('rotation writes under the new key and migration preserves that record', as
   expect(lifecycle.records[3]).toBe(fresh);
   await lifecycle.retire();
   expect(await lifecycle.read(fresh)).toBe('Fictional record for New-arrival (epoch 2)');
+});
+
+
+test('failed preparation leaves an empty scenario that can be retried', async () => {
+  const model = new KeyLifecycle();
+  const encrypt = crypto.subtle.encrypt.bind(crypto.subtle);
+  const mocked = vi.spyOn(crypto.subtle, 'encrypt')
+    .mockImplementationOnce(encrypt)
+    .mockRejectedValueOnce(new Error('encryption unavailable'));
+  try {
+    await expect(model.prepare()).rejects.toThrow('encryption unavailable');
+    expect(model.ready).toBe(false);
+    expect(model.records).toHaveLength(0);
+    expect(model.keys.size).toBe(0);
+    expect(model.used.size).toBe(0);
+  } finally {
+    mocked.mockRestore();
+  }
+  await model.prepare();
+  expect(model.records).toHaveLength(3);
+});
+
+test('overlapping requests commit one set of records per epoch', async () => {
+  const model = new KeyLifecycle();
+  const prepared = model.prepare();
+  await expect(model.prepare()).rejects.toThrow('in progress');
+  await prepared;
+  const rotated = model.rotate();
+  await expect(model.rotate()).rejects.toThrow('in progress');
+  await rotated;
+  expect(model.records.map(record => record.epoch)).toEqual([1, 1, 1, 2]);
+  for (const record of model.records) expect(await model.read(record)).toContain(record.id);
 });

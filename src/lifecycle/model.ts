@@ -17,18 +17,43 @@ export class KeyLifecycle{
   }
   get ready(){return this.epoch!==0;}
   get rotated(){return this.epoch>1;}
-  async prepare(){if(this.ready)throw new Error('Scenario already prepared');
-    this.epoch=1;this.keys.set(1,await newKey());
-    for(const id of ['Aisle-17','Archive-42','Hold-23'])this.records.push(await seal(this.keys.get(1)!,id,1,this.used));
-    this.log.push('Three fictional records encrypted with active Key A (epoch 1).');
+  private preparing = false;
+  private rotating = false;
+
+  async prepare() {
+    if (this.ready || this.preparing) throw new Error('Scenario already prepared or preparation in progress');
+    this.preparing = true;
+    try {
+      const key = await newKey();
+      const used = new Set<string>();
+      const records: SealedRecord[] = [];
+      for (const id of ['Aisle-17', 'Archive-42', 'Hold-23']) {
+        records.push(await seal(key, id, 1, used));
+      }
+      this.keys.set(1, key);
+      this.used = used;
+      this.records = records;
+      this.epoch = 1;
+      this.log.push('Three fictional records encrypted with active Key A (epoch 1).');
+    } finally {
+      this.preparing = false;
+    }
   }
-  async rotate(){if(!this.ready)throw new Error('Prepare records first');if(this.rotated)throw new Error('Active writer key already rotated');
-    const nextKey = await newKey();
-    const newRecord = await seal(nextKey, 'New-arrival', 2, this.used);
-    this.keys.set(2, nextKey);
-    this.epoch = 2;
-    this.records.push(newRecord);
-    this.log.push('New-arrival encrypted with fresh Key B. The three older ciphertexts remain under Key A.');
+
+  async rotate() {
+    if (!this.ready) throw new Error('Prepare records first');
+    if (this.rotated || this.rotating) throw new Error('Active writer key already rotated or rotation in progress');
+    this.rotating = true;
+    try {
+      const nextKey = await newKey();
+      const newRecord = await seal(nextKey, 'New-arrival', 2, this.used);
+      this.keys.set(2, nextKey);
+      this.epoch = 2;
+      this.records.push(newRecord);
+      this.log.push('New-arrival encrypted with fresh Key B. The three older ciphertexts remain under Key A.');
+    } finally {
+      this.rotating = false;
+    }
   }
   async compromise(){if(!this.rotated)throw new Error('Rotate Key B first');if(this.attackerKey)throw new Error('Attacker already holds a copied key');
     const key=this.keys.get(1);if(!key)throw new Error('Historical key unavailable');
