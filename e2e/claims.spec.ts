@@ -68,3 +68,22 @@ test('a new write under B is visible alongside all three historical records', as
   await page.locator('#reencrypt').click();
   await expect(rows.filter({hasText: 'Key B (epoch 2)'})).toHaveCount(4);
 });
+
+
+test('the key register records activation and retirement, and the full IV matches the first record', async ({ page }) => {
+  await page.goto('./');
+  await expect(page.locator('#key-register')).toContainText('No keys generated');
+  await page.locator('#prepare').click();
+  await expect(page.locator('#key-register')).toContainText('Key A · epoch 1 · generated at preparation');
+  await page.getByText('Show the actual cryptography and limits', { exact: true }).click();
+  await expect(page.locator('#tech')).toHaveText(/^Full 96-bit IV for Aisle-17 \(24 hex digits\): [0-9a-f]{24}\.$/);
+  await page.locator('#rotate').click();
+  await expect(page.locator('#key-register li').first()).toContainText('retained for decryption');
+  await expect(page.locator('#key-register li').last()).toContainText('generated at rotation');
+  await page.locator('#retire').click();
+  await expect(page.locator('#key-register li').first()).toContainText('library reference discarded');
+  await expect(page.locator('#key-register li').last()).toContainText('active for new writes');
+  await page.locator('#reset').click();
+  await expect(page.locator('#key-register li')).toHaveCount(1);
+  await expect(page.locator('#tech')).toContainText('Generate a record');
+});
