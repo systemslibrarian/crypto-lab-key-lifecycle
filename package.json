@@ -9,7 +9,7 @@
     "preview": "vite preview",
     "test": "vitest run",
     "test:a11y": "playwright test",
-    "test:local": "node --experimental-strip-types --disable-warning=ExperimentalWarning --test src/*.test.ts src/crypto/*.test.ts"
+    "test:local": "vitest run"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.13.0",

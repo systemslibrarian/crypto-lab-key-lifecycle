@@ -57,3 +57,14 @@ test('a reset while rotation is pending cannot publish the previous result', asy
   await expect(page.locator('#records')).toContainText('No data yet');
   await expect(page.locator('#prepare')).toBeEnabled();
 });
+
+test('a new write under B is visible alongside all three historical records', async ({page}) => {
+  await page.goto('./');
+  await page.locator('#prepare').click();
+  await page.locator('#rotate').click();
+  const rows = page.locator('#records tr');
+  await expect(rows.filter({hasText: 'Key A (epoch 1)'})).toHaveCount(3);
+  await expect(rows.filter({hasText: 'New-arrival'})).toContainText('Key B (epoch 2)');
+  await page.locator('#reencrypt').click();
+  await expect(rows.filter({hasText: 'Key B (epoch 2)'})).toHaveCount(4);
+});

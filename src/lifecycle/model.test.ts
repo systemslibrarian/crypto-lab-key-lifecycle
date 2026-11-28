@@ -24,3 +24,18 @@ test('capture after migration cannot pair an old key with a new ciphertext', asy
   expect(lifecycle.attackerKey).toBeUndefined();
   expect(lifecycle.archived).toBeUndefined();
 });
+
+test('rotation writes under the new key and migration preserves that record', async () => {
+  const lifecycle = new KeyLifecycle();
+  await lifecycle.prepare();
+  const oldBytes = lifecycle.records.map(record => record.ciphertext.slice());
+  await lifecycle.rotate();
+  expect(lifecycle.records.map(record => record.epoch)).toEqual([1, 1, 1, 2]);
+  expect(lifecycle.records.slice(0, 3).map(record => record.ciphertext)).toEqual(oldBytes);
+  const fresh = lifecycle.records[3]!;
+  expect(await lifecycle.read(fresh)).toBe('Fictional record for New-arrival (epoch 2)');
+  await lifecycle.reencrypt();
+  expect(lifecycle.records[3]).toBe(fresh);
+  await lifecycle.retire();
+  expect(await lifecycle.read(fresh)).toBe('Fictional record for New-arrival (epoch 2)');
+});

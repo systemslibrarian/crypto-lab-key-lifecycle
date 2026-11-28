@@ -23,7 +23,12 @@ export class KeyLifecycle{
     this.log.push('Three fictional records encrypted with active Key A (epoch 1).');
   }
   async rotate(){if(!this.ready)throw new Error('Prepare records first');if(this.rotated)throw new Error('Active writer key already rotated');
-    this.epoch=2;this.keys.set(2,await newKey());this.log.push('Key B active for new encryption. Existing ciphertext remains under A.');
+    const nextKey = await newKey();
+    const newRecord = await seal(nextKey, 'New-arrival', 2, this.used);
+    this.keys.set(2, nextKey);
+    this.epoch = 2;
+    this.records.push(newRecord);
+    this.log.push('New-arrival encrypted with fresh Key B. The three older ciphertexts remain under Key A.');
   }
   async compromise(){if(!this.rotated)throw new Error('Rotate Key B first');if(this.attackerKey)throw new Error('Attacker already holds a copied key');
     const key=this.keys.get(1);if(!key)throw new Error('Historical key unavailable');
@@ -41,6 +46,10 @@ export class KeyLifecycle{
   async reencrypt(){if(!this.rotated)throw new Error('Rotate first');let n=0;
     const result:SealedRecord[]=[];
     for(const rec of this.records){
+      if (rec.epoch === this.epoch) {
+        result.push(rec);
+        continue;
+      }
       const old=this.keys.get(rec.epoch);if(!old)throw new Error('Missing historical key; re-encryption stopped');
       const original=await open(old,rec); // authenticates actual original, fail-closed
       result.push(await seal(this.keys.get(2)!,rec.id,2,this.used,original));n++;

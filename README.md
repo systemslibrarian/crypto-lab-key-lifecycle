@@ -9,7 +9,7 @@ A browser-only incident-response demonstration using genuine WebCrypto AES-256-G
 ## Exhibits
 
 1. **Encrypt:** create three AES-GCM records with fresh 96-bit IVs, 128-bit tags, and record/epoch-bound additional authenticated data.
-2. **Rotate:** create Key B without silently rewriting Key-A ciphertext.
+2. **Rotate:** generate independent Key B and encrypt the New-arrival record under it. The three existing records retain their original ciphertext and epoch until migration.
 3. **Compromise:** copy the original Key A and archived ciphertext, then actually decrypt and authenticate with the attacker-held key.
 4. **Respond:** re-encrypt the library's current copies, retire its reference to Key A, and check why the archived stolen snapshot remains exposed.
 5. **Tamper:** flip a ciphertext bit and require the genuine GCM decrypt to reject it; a missing old key is not misreported as an integrity success.
