@@ -1,0 +1,63 @@
+{
+  "checkedUtc": "2026-12-21T13:05:06.158348+00:00",
+  "scope": "Bibliographic DOI, author and edition checks for defining constructions and secure-implementation standards. No changes to cryptographic algorithms, attack exercises, hardness estimates or existing research claims; rollout acceptance states unchanged.",
+  "records": [
+    {
+      "doi": "10.6028/NIST.SP.800-57pt1r5",
+      "crossrefDoi": "10.6028/nist.sp.800-57pt1r5",
+      "title": "Recommendation for Key Management: Part 1 – General",
+      "crossrefTitle": [
+        "Recommendation for key management:"
+      ],
+      "authors": [
+        "Elaine Barker"
+      ],
+      "crossrefAuthors": [
+        {
+          "given": "Elaine",
+          "family": "Barker",
+          "sequence": "first",
+          "affiliation": [],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        }
+      ],
+      "year": 2020,
+      "publisher": "National Institute of Standards and Technology",
+      "venue": "NIST SP 800-57 Part 1, Revision 5",
+      "crossrefPages": null,
+      "officialSource": "https://www.nist.gov/publications/recommendation-key-management-part-1-general-1",
+      "crossrefSource": "https://api.crossref.org/works/10.6028/NIST.SP.800-57pt1r5",
+      "catalogId": "CL11481",
+      "catalogRowAtCheck": 35047,
+      "citation": "Elaine Barker. Recommendation for Key Management: Part 1 – General. NIST SP 800-57 Part 1, Revision 5, 2020.",
+      "editionNote": "May 2020 final Revision 5. Full title and cover byline normalized from official NIST metadata; the truncated Crossref title is retained."
+    },
+    {
+      "catalogId": "CL11469",
+      "catalogRowAtCheck": 35035,
+      "doi": "10.6028/NIST.SP.800-38D",
+      "crossrefDoi": "10.6028/nist.sp.800-38d",
+      "title": [
+        "Recommendation for block cipher modes of operation :"
+      ],
+      "subtitle": [
+        "GaloisCounter Mode (GCM) and GMAC"
+      ],
+      "authors": [
+        "M J Dworkin"
+      ],
+      "editors": [],
+      "year": 2007,
+      "publisher": "National Institute of Standards and Technology",
+      "crossrefPages": null,
+      "officialSource": "https://csrc.nist.gov/pubs/sp/800/38/d/final",
+      "crossrefSource": "https://api.crossref.org/works/10.6028/NIST.SP.800-38D",
+      "note": "Crossref splits title/subtitle and omits the slash in GaloisCounter; the visible title follows the official NIST publication title."
+    }
+  ]
+}

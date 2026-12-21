@@ -7,3 +7,20 @@ a{color:var(--accent);text-underline-offset:.19em;text-decoration:underline}a:ho
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
 #guided-path{scroll-margin-top:1rem}.journey-stages button[aria-current="step"]{background:var(--accent);color:var(--accent-ink)}#journey-options button{text-align:left;white-space:normal}#journey-options button[aria-pressed="true"]{border-width:3px}#journey-question:focus{outline:2px solid var(--accent);outline-offset:5px}
+
+#further-reading, #further-reading * { box-sizing: border-box; }
+#further-reading {
+  width: calc(100% - 2rem);
+  max-width: 1100px;
+  margin: 1.5rem auto;
+  padding: 1rem;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--panel);
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+#further-reading h2 { margin-top: 0; }
+#further-reading ul { padding-left: 1.25rem; }
+#further-reading li + li { margin-top: 0.9rem; }
+#further-reading a { color: var(--accent); text-decoration: underline; text-underline-offset: 0.12em; }
