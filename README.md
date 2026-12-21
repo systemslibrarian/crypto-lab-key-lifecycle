@@ -66,6 +66,7 @@ CI runs Vitest and Playwright, checks the production build, and refuses deployme
 
 - **Key-management lifecycle.** Elaine Barker. Recommendation for Key Management: Part 1 – General. NIST SP 800-57 Part 1, Revision 5, 2020. [doi:10.6028/NIST.SP.800-57pt1r5](https://doi.org/10.6028/NIST.SP.800-57pt1r5). The final Revision 5 key-management guidance used by the guided lifecycle path.
 - **GCM authenticated encryption.** Morris J. Dworkin. Recommendation for Block Cipher Modes of Operation: Galois/Counter Mode (GCM) and GMAC. NIST SP 800-38D, 2007. [doi:10.6028/NIST.SP.800-38D](https://doi.org/10.6028/NIST.SP.800-38D). The GCM specification for the encrypted record layer.
+- **Media sanitization and key destruction.** Ramaswamy Chandramouli, Eric Hibbard. Guidelines for Media Sanitization. NIST SP 800-88, Revision 2, 2025. [doi:10.6028/NIST.SP.800-88r2](https://doi.org/10.6028/NIST.SP.800-88r2). The final Revision 2 guidance for the guided path’s destruction stage. Deleting a browser key reference does not establish media sanitization.
 
 <!-- END GENERATED FURTHER READING -->
 

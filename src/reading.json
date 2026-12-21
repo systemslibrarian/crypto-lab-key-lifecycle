@@ -14,5 +14,13 @@
     "catalogId": "CL11469",
     "checkedUtc": "2026-12-21",
     "note": "The GCM specification for the encrypted record layer."
+  },
+  {
+    "label": "Media sanitization and key destruction",
+    "citation": "Ramaswamy Chandramouli, Eric Hibbard. Guidelines for Media Sanitization. NIST SP 800-88, Revision 2, 2025.",
+    "doi": "10.6028/NIST.SP.800-88r2",
+    "note": "The final Revision 2 guidance for the guided path’s destruction stage. Deleting a browser key reference does not establish media sanitization.",
+    "catalogId": null,
+    "checkedUtc": "2026-12-21"
   }
 ]

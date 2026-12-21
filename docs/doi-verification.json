@@ -1,5 +1,5 @@
 {
-  "checkedUtc": "2026-12-21T13:05:06.158348+00:00",
+  "checkedUtc": "2026-12-21T23:06:01.404758+00:00",
   "scope": "Bibliographic DOI, author and edition checks for defining constructions and secure-implementation standards. No changes to cryptographic algorithms, attack exercises, hardness estimates or existing research claims; rollout acceptance states unchanged.",
   "records": [
     {
@@ -58,6 +58,25 @@
       "officialSource": "https://csrc.nist.gov/pubs/sp/800/38/d/final",
       "crossrefSource": "https://api.crossref.org/works/10.6028/NIST.SP.800-38D",
       "note": "Crossref splits title/subtitle and omits the slash in GaloisCounter; the visible title follows the official NIST publication title."
+    },
+    {
+      "doi": "10.6028/NIST.SP.800-88r2",
+      "citation": "Ramaswamy Chandramouli, Eric Hibbard. Guidelines for Media Sanitization. NIST SP 800-88, Revision 2, 2025.",
+      "officialSource": "https://csrc.nist.gov/pubs/sp/800/88/r2/final",
+      "crossrefDoi": "10.6028/nist.sp.800-88r2",
+      "title": "Guidelines for media sanitization",
+      "authors": [
+        "Ramaswamy Chandramouli",
+        "Eric Hibbard"
+      ],
+      "year": 2025,
+      "publisher": "National Institute of Standards and Technology (U.S.)",
+      "crossrefSource": "https://api.crossref.org/works/10.6028/NIST.SP.800-88r2",
+      "catalogId": null,
+      "catalogIdentityStatus": "Not verified in the current Master Catalog. No exact DOI match in the local November 26 snapshot; no identity inferred.",
+      "checkedUtc": "2026-12-21T23:06:01.404514+00:00",
+      "editionNote": "September 26, 2025 final Revision 2, superseding Revision 1. The DOI identifies the final edition, not the July 2025 draft."
     }
-  ]
+  ],
+  "enrichmentScope": "Add directly relevant standards for existing secure implementation panels; preserve existing citations and all application logic."
 }
