@@ -1,5 +1,5 @@
 {
-  "checkedUtc": "2026-12-21T23:06:01.404758+00:00",
+  "checkedUtc": "2026-12-22T02:48:07.093017+00:00",
   "scope": "Bibliographic DOI, author and edition checks for defining constructions and secure-implementation standards. No changes to cryptographic algorithms, attack exercises, hardness estimates or existing research claims; rollout acceptance states unchanged.",
   "records": [
     {
@@ -72,11 +72,69 @@
       "year": 2025,
       "publisher": "National Institute of Standards and Technology (U.S.)",
       "crossrefSource": "https://api.crossref.org/works/10.6028/NIST.SP.800-88r2",
-      "catalogId": null,
-      "catalogIdentityStatus": "Not verified in the current Master Catalog. No exact DOI match in the local November 26 snapshot; no identity inferred.",
+      "catalogId": "CL15628",
+      "catalogIdentityStatus": "Active canonical catalog entry CL15628 explicitly identifies SP 800-88 Revision 2 (2025) in its held-version note. Its blank DOI/year cells are disclosed. Retired duplicate CL28405 points to this canonical ID and is not reused; standard identity only, no scientific research credit.",
       "checkedUtc": "2026-12-21T23:06:01.404514+00:00",
-      "editionNote": "September 26, 2025 final Revision 2, superseding Revision 1. The DOI identifies the final edition, not the July 2025 draft."
+      "editionNote": "September 26, 2025 final Revision 2, superseding Revision 1. The DOI identifies the final edition, not the July 2025 draft.",
+      "previousCatalogId": null,
+      "catalogRowAtCheck": 40170
+    },
+    {
+      "doi": "10.6028/NIST.FIPS.197-upd1",
+      "crossrefDoi": "10.6028/nist.fips.197-upd1",
+      "title": "Advanced Encryption Standard (AES)",
+      "authors": [
+        "National Institute of Standards and Technology (US)"
+      ],
+      "editors": [],
+      "year": 2023,
+      "publisher": "National Institute of Standards and Technology (U.S.)",
+      "citation": "National Institute of Standards and Technology (US). Advanced Encryption Standard (AES). FIPS 197, updated edition, NIST, 2023.",
+      "officialSource": "https://csrc.nist.gov/pubs/fips/197/final",
+      "crossrefSource": "https://api.crossref.org/works/10.6028/NIST.FIPS.197-upd1",
+      "catalogId": "CL11485",
+      "checkedUtc": "2026-12-22T02:48:07.092958+00:00",
+      "catalogRowAtCheck": 35051,
+      "catalogIdentityStatus": "Exact DOI and title matched to the current Master Catalog on 2026-12-22. Bibliographic identity only."
     }
   ],
-  "enrichmentScope": "Add directly relevant standards for existing secure implementation panels; preserve existing citations and all application logic."
+  "enrichmentScope": "Minimum-four current catalog work selections for secure key management, certificate verification and hash-based signatures. Normative standards selected for actual implementation components; historical construction readings identify their own layer. No new scientific acceptance credit.",
+  "catalogSelection": {
+    "checkedUtc": "2026-12-22T02:48:07.093002+00:00",
+    "method": "Direct fit to the existing construction and secure implementation, preferring original publications and normative standards; venue and catalog review status considered. Bibliographic selection does not confer scientific review credit.",
+    "records": [
+      {
+        "doi": "10.6028/NIST.SP.800-57pt1r5",
+        "catalogId": "CL11481",
+        "catalogRowAtCheck": 35047,
+        "catalogReviewStatusAtCheck": "Not reviewed",
+        "identityStatus": "Exact DOI and title matched to the current Master Catalog on 2026-12-22. Bibliographic identity only.",
+        "selectionReason": "The final Revision 5 key-management guidance used by the guided lifecycle path."
+      },
+      {
+        "doi": "10.6028/NIST.SP.800-38D",
+        "catalogId": "CL11469",
+        "catalogRowAtCheck": 35035,
+        "catalogReviewStatusAtCheck": "Reviewed",
+        "identityStatus": "Exact DOI and title matched to the current Master Catalog on 2026-12-22. Bibliographic identity only.",
+        "selectionReason": "The GCM specification for the encrypted record layer."
+      },
+      {
+        "doi": "10.6028/NIST.SP.800-88r2",
+        "catalogId": "CL15628",
+        "catalogRowAtCheck": 40170,
+        "catalogReviewStatusAtCheck": "Not reviewed",
+        "identityStatus": "Canonical active catalog record CL15628 explicitly identifies NIST SP 800-88 Revision 2 (2025) in its version/type note, despite blank year and DOI cells. Retired duplicate CL28405 identifies the same edition and canonical ID and must not be reused. Standard/reference identity only; no research-paper or scientific review credit.",
+        "selectionReason": "The final Revision 2 guidance for the guided path’s destruction stage. Deleting a browser key reference does not establish media sanitization."
+      },
+      {
+        "doi": "10.6028/NIST.FIPS.197-upd1",
+        "catalogId": "CL11485",
+        "catalogRowAtCheck": 35051,
+        "catalogReviewStatusAtCheck": "Reviewed",
+        "identityStatus": "Exact DOI and title matched to the current Master Catalog on 2026-12-22. Bibliographic identity only.",
+        "selectionReason": "Defines AES, the block cipher instantiated by the lab’s WebCrypto AES-256-GCM record encryption. GCM supplies authentication and framing; key lifecycle and destruction are covered by the separate management and sanitization guidance."
+      }
+    ]
+  }
 }
