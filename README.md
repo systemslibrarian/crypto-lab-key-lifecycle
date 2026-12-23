@@ -44,10 +44,6 @@ NIST SP 800-38D (AES-GCM); NIST SP 800-57 (key management). Related: [Envelope K
 
 Install with `npm ci`, run `npm test`, `npm run build`, and `npm run test:a11y` before using `npm run dev`. Browser tests serve a freshly rebuilt production artifact. Do not skip the accessibility or correctness gate.
 
-## Related Demos
-
-NIST SP 800-38D (AES-GCM); NIST SP 800-57 (key management). Related: [Envelope KMS](https://systemslibrarian.github.io/crypto-lab-envelope-kms/), [PQ Rotation](https://systemslibrarian.github.io/crypto-lab-pq-rotation/), [Ghost Commit](https://systemslibrarian.github.io/crypto-lab-ghost-commit/).
-
 ## Build & Verify
 
 The suite covers the NIST SP 800-38D all-zero AES-256-GCM known-answer tag, authenticated round trips, wrong keys, tag and AAD tampering, lifecycle transitions, captured-key decryption and missing-key failure. Playwright exercises the actual incident path and accessibility at desktop and mobile widths.
@@ -64,11 +60,29 @@ CI runs Vitest and Playwright, checks the production build, and refuses deployme
 
 <!-- BEGIN GENERATED FURTHER READING -->
 
+The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
+
 - **Key-management lifecycle.** Elaine Barker. Recommendation for Key Management: Part 1 – General. NIST SP 800-57 Part 1, Revision 5, 2020. [doi:10.6028/NIST.SP.800-57pt1r5](https://doi.org/10.6028/NIST.SP.800-57pt1r5). The final Revision 5 key-management guidance used by the guided lifecycle path.
+- **Key rotation for encrypted storage.** Adam Everspaugh, Kenneth G. Paterson, Thomas Ristenpart, Sam Scott. Key Rotation for Authenticated Encryption. Advances in Cryptology – CRYPTO 2017, Springer, 2017. [doi:10.1007/978-3-319-63697-9_4](https://doi.org/10.1007/978-3-319-63697-9_4). Sets out what rotating the key of stored, authenticated-encrypted data should guarantee, and shows that the hybrid (envelope) rotation used by cloud key services gives only weak guarantees once a key is compromised: the research behind the Rotate, Compromise and Respond exhibits.
 - **GCM authenticated encryption.** Morris J. Dworkin. Recommendation for Block Cipher Modes of Operation: Galois/Counter Mode (GCM) and GMAC. NIST SP 800-38D, 2007. [doi:10.6028/NIST.SP.800-38D](https://doi.org/10.6028/NIST.SP.800-38D). The GCM specification for the encrypted record layer.
-- **Media sanitization and key destruction.** Ramaswamy Chandramouli, Eric Hibbard. Guidelines for Media Sanitization. NIST SP 800-88, Revision 2, 2025. [doi:10.6028/NIST.SP.800-88r2](https://doi.org/10.6028/NIST.SP.800-88r2). The final Revision 2 guidance for the guided path’s destruction stage. Deleting a browser key reference does not establish media sanitization.
+- **Original GCM paper.** David A. McGrew, John Viega. The Security and Performance of the Galois/Counter Mode (GCM) of Operation. Progress in Cryptology – INDOCRYPT 2004, Springer, 2004. [doi:10.1007/978-3-540-30556-9_27](https://doi.org/10.1007/978-3-540-30556-9_27). Analyses GCM, which encrypts with a counter and authenticates with universal hashing built on multiplication in a binary finite field, and shows it secure in the standard model of concrete security: the mode that seals every record here, and the tag check that rejects the flipped byte in the Tamper exhibit.
+- **Nonce reuse in deployed AES-GCM.** Hanno Böck, Aaron Zauner, Sean Devlin, Juraj Somorovsky, Philipp Jovanovic. Nonce-Disrespecting Adversaries: Practical Forgery Attacks on GCM in TLS. USENIX Workshop on Offensive Technologies (WOOT), 2016. [IACR ePrint 2016/475](https://eprint.iacr.org/2016/475). An Internet-wide scan finds 184 HTTPS servers that repeat AES-GCM nonces, which fully breaks the authenticity of their connections: the failure that the lab's duplicate-IV check guards against by refusing, within one session, to reuse an IV under the same key.
 - **AES block-cipher component.** National Institute of Standards and Technology (US). Advanced Encryption Standard (AES). FIPS 197, updated edition, NIST, 2023. [doi:10.6028/NIST.FIPS.197-upd1](https://doi.org/10.6028/NIST.FIPS.197-upd1). Defines AES, the block cipher instantiated by the lab’s WebCrypto AES-256-GCM record encryption. GCM supplies authentication and framing; key lifecycle and destruction are covered by the separate management and sanitization guidance.
+- **Media sanitization and key destruction.** Ramaswamy Chandramouli, Eric Hibbard. Guidelines for Media Sanitization. NIST SP 800-88, Revision 2, 2025. [doi:10.6028/NIST.SP.800-88r2](https://doi.org/10.6028/NIST.SP.800-88r2). The final Revision 2 guidance for the guided path’s destruction stage. Deleting a browser key reference does not establish media sanitization.
+- **Keys that survive in memory.** J. Alex Halderman, Seth D. Schoen, Nadia Heninger, William Clarkson, William Paul, Joseph A. Calandrino, Ariel J. Feldman, Jacob Appelbaum, Edward W. Felten. Lest We Remember: Cold Boot Attacks on Encryption Keys. 17th USENIX Security Symposium, 2008. [USENIX Security 2008 paper](https://www.usenix.org/conference/17th-usenix-security-symposium/lest-we-remember-cold-boot-attacks-encryption-keys). Shows that DRAM keeps its contents for seconds after power is lost, long enough to copy encryption keys out of a memory image and break disk encryption: why the destruction stage says that discarding a key reference is not secure erasure.
 
 <!-- END GENERATED FURTHER READING -->
 
-The page and this list share `src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
+## Related demos
+
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+- [Envelope KMS](https://systemslibrarian.github.io/crypto-lab-envelope-kms/)
+- [PQ Rotation](https://systemslibrarian.github.io/crypto-lab-pq-rotation/)
+- [Ghost Commit](https://systemslibrarian.github.io/crypto-lab-ghost-commit/)
+- [Cold Boot](https://systemslibrarian.github.io/crypto-lab-cold-boot/)
+- [Nonce Guard](https://systemslibrarian.github.io/crypto-lab-nonce-guard/)
+
+<!-- END GENERATED RELATED DEMOS -->
+
+The page and these two lists share `src/reading.json` and `src/related.json`. Run `npm run reading:write` in the application directory after editing either; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.

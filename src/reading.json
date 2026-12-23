@@ -8,12 +8,47 @@
     "note": "The final Revision 5 key-management guidance used by the guided lifecycle path."
   },
   {
+    "label": "Key rotation for encrypted storage",
+    "citation": "Adam Everspaugh, Kenneth G. Paterson, Thomas Ristenpart, Sam Scott. Key Rotation for Authenticated Encryption. Advances in Cryptology – CRYPTO 2017, Springer, 2017.",
+    "doi": "10.1007/978-3-319-63697-9_4",
+    "catalogId": "CL2691",
+    "checkedUtc": "2026-12-23",
+    "note": "Sets out what rotating the key of stored, authenticated-encrypted data should guarantee, and shows that the hybrid (envelope) rotation used by cloud key services gives only weak guarantees once a key is compromised: the research behind the Rotate, Compromise and Respond exhibits."
+  },
+  {
     "label": "GCM authenticated encryption",
     "citation": "Morris J. Dworkin. Recommendation for Block Cipher Modes of Operation: Galois/Counter Mode (GCM) and GMAC. NIST SP 800-38D, 2007.",
     "doi": "10.6028/NIST.SP.800-38D",
     "catalogId": "CL11469",
     "checkedUtc": "2026-12-21",
     "note": "The GCM specification for the encrypted record layer."
+  },
+  {
+    "label": "Original GCM paper",
+    "citation": "David A. McGrew, John Viega. The Security and Performance of the Galois/Counter Mode (GCM) of Operation. Progress in Cryptology – INDOCRYPT 2004, Springer, 2004.",
+    "doi": "10.1007/978-3-540-30556-9_27",
+    "catalogId": "EP2004-0193",
+    "checkedUtc": "2026-12-23",
+    "note": "Analyses GCM, which encrypts with a counter and authenticates with universal hashing built on multiplication in a binary finite field, and shows it secure in the standard model of concrete security: the mode that seals every record here, and the tag check that rejects the flipped byte in the Tamper exhibit."
+  },
+  {
+    "label": "Nonce reuse in deployed AES-GCM",
+    "citation": "Hanno Böck, Aaron Zauner, Sean Devlin, Juraj Somorovsky, Philipp Jovanovic. Nonce-Disrespecting Adversaries: Practical Forgery Attacks on GCM in TLS. USENIX Workshop on Offensive Technologies (WOOT), 2016.",
+    "doi": null,
+    "officialSource": "https://eprint.iacr.org/2016/475",
+    "linkLabel": "IACR ePrint 2016/475",
+    "noDoiReason": "The USENIX WOOT 2016 paper has no DOI; OpenAlex (W2488274487) lists only a later Zenodo deposit DOI, so the IACR ePrint version that the Master Catalog row records is linked.",
+    "catalogId": "CL230",
+    "checkedUtc": "2026-12-23",
+    "note": "An Internet-wide scan finds 184 HTTPS servers that repeat AES-GCM nonces, which fully breaks the authenticity of their connections: the failure that the lab's duplicate-IV check guards against by refusing, within one session, to reuse an IV under the same key."
+  },
+  {
+    "label": "AES block-cipher component",
+    "citation": "National Institute of Standards and Technology (US). Advanced Encryption Standard (AES). FIPS 197, updated edition, NIST, 2023.",
+    "doi": "10.6028/NIST.FIPS.197-upd1",
+    "catalogId": "CL11485",
+    "checkedUtc": "2026-12-22",
+    "note": "Defines AES, the block cipher instantiated by the lab’s WebCrypto AES-256-GCM record encryption. GCM supplies authentication and framing; key lifecycle and destruction are covered by the separate management and sanitization guidance."
   },
   {
     "label": "Media sanitization and key destruction",
@@ -24,11 +59,14 @@
     "checkedUtc": "2026-12-21"
   },
   {
-    "label": "AES block-cipher component",
-    "citation": "National Institute of Standards and Technology (US). Advanced Encryption Standard (AES). FIPS 197, updated edition, NIST, 2023.",
-    "doi": "10.6028/NIST.FIPS.197-upd1",
-    "catalogId": "CL11485",
-    "checkedUtc": "2026-12-22",
-    "note": "Defines AES, the block cipher instantiated by the lab’s WebCrypto AES-256-GCM record encryption. GCM supplies authentication and framing; key lifecycle and destruction are covered by the separate management and sanitization guidance."
+    "label": "Keys that survive in memory",
+    "citation": "J. Alex Halderman, Seth D. Schoen, Nadia Heninger, William Clarkson, William Paul, Joseph A. Calandrino, Ariel J. Feldman, Jacob Appelbaum, Edward W. Felten. Lest We Remember: Cold Boot Attacks on Encryption Keys. 17th USENIX Security Symposium, 2008.",
+    "doi": null,
+    "officialSource": "https://www.usenix.org/conference/17th-usenix-security-symposium/lest-we-remember-cold-boot-attacks-encryption-keys",
+    "linkLabel": "USENIX Security 2008 paper",
+    "noDoiReason": "The USENIX Security 2008 paper, which the Master Catalog row records, has no DOI; OpenAlex (W2175377689) knows only the shorter 2009 Communications of the ACM version, doi:10.1145/1506409.1506429, whose abstract was read to check this note.",
+    "catalogId": "TP040",
+    "checkedUtc": "2026-12-23",
+    "note": "Shows that DRAM keeps its contents for seconds after power is lost, long enough to copy encryption keys out of a memory image and break disk encryption: why the destruction stage says that discarding a key reference is not secure erasure."
   }
 ]

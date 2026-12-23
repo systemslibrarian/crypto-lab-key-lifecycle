@@ -1,0 +1,7 @@
+[
+  { "id": "envelope-kms", "title": "Envelope KMS" },
+  { "id": "pq-rotation", "title": "PQ Rotation" },
+  { "id": "ghost-commit", "title": "Ghost Commit" },
+  { "id": "cold-boot", "title": "Cold Boot" },
+  { "id": "nonce-guard", "title": "Nonce Guard" }
+]

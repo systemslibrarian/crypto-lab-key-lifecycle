@@ -96,6 +96,42 @@
       "checkedUtc": "2026-12-22T02:48:07.092958+00:00",
       "catalogRowAtCheck": 35051,
       "catalogIdentityStatus": "Exact DOI and title matched to the current Master Catalog on 2026-12-22. Bibliographic identity only."
+    },
+    {
+      "doi": "10.1007/978-3-319-63697-9_4",
+      "title": "Key Rotation for Authenticated Encryption",
+      "authors": [
+        "Adam Everspaugh",
+        "Kenneth G. Paterson",
+        "Thomas Ristenpart",
+        "Sam Scott"
+      ],
+      "year": 2017,
+      "venue": "Advances in Cryptology – CRYPTO 2017",
+      "publisher": "Springer",
+      "pages": "98–129",
+      "catalogId": "CL2691",
+      "citation": "Adam Everspaugh, Kenneth G. Paterson, Thomas Ristenpart, Sam Scott. Key Rotation for Authenticated Encryption. Advances in Cryptology – CRYPTO 2017, Springer, 2017.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-319-63697-9_4",
+      "checkedUtc": "2026-12-23",
+      "checkNote": "OpenAlex title, year and first author match catalog row CL2691. OpenAlex holds no abstract for this Springer record; the note keeps to the paper's title and its stated subject."
+    },
+    {
+      "doi": "10.1007/978-3-540-30556-9_27",
+      "title": "The Security and Performance of the Galois/Counter Mode (GCM) of Operation",
+      "authors": [
+        "David A. McGrew",
+        "John Viega"
+      ],
+      "year": 2004,
+      "venue": "Progress in Cryptology – INDOCRYPT 2004",
+      "publisher": "Springer",
+      "pages": "343–355",
+      "catalogId": "EP2004-0193",
+      "citation": "David A. McGrew, John Viega. The Security and Performance of the Galois/Counter Mode (GCM) of Operation. Progress in Cryptology – INDOCRYPT 2004, Springer, 2004.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-540-30556-9_27",
+      "checkedUtc": "2026-12-23",
+      "checkNote": "OpenAlex year and authors match catalog row EP2004-0193, whose title adds \"(Full Version)\" for the ePrint 2004/193 copy. The note was checked against the abstract of that ePrint record in OpenAlex (W2395981168)."
     }
   ],
   "enrichmentScope": "Minimum-four current catalog work selections for secure key management, certificate verification and hash-based signatures. Normative standards selected for actual implementation components; historical construction readings identify their own layer. No new scientific acceptance credit.",
