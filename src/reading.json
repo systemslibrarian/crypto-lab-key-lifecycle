@@ -13,7 +13,7 @@
     "doi": "10.1007/978-3-319-63697-9_4",
     "catalogId": "CL2691",
     "checkedUtc": "2026-12-23",
-    "note": "Sets out what rotating the key of stored, authenticated-encrypted data should guarantee, and shows that the hybrid (envelope) rotation used by cloud key services gives only weak guarantees once a key is compromised: the research behind the Rotate, Compromise and Respond exhibits."
+    "note": "Studies key rotation for authenticated encryption, that is, moving data already encrypted under an old key to a new key: the step the Rotate exhibit starts and the Respond exhibit completes by re-encrypting the library's remaining records under Key B."
   },
   {
     "label": "GCM authenticated encryption",
@@ -29,7 +29,7 @@
     "doi": "10.1007/978-3-540-30556-9_27",
     "catalogId": "EP2004-0193",
     "checkedUtc": "2026-12-23",
-    "note": "Analyses GCM, which encrypts with a counter and authenticates with universal hashing built on multiplication in a binary finite field, and shows it secure in the standard model of concrete security: the mode that seals every record here, and the tag check that rejects the flipped byte in the Tamper exhibit."
+    "note": "Analyses GCM, which encrypts with a counter and authenticates with universal hashing built on multiplication in a binary finite field, and gives a security proof in the standard model of concrete security: the mode that seals every record here, and the tag check that rejects the altered ciphertext byte in the Tamper exhibit."
   },
   {
     "label": "Nonce reuse in deployed AES-GCM",
