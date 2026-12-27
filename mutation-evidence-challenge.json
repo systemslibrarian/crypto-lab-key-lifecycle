@@ -1,0 +1,40 @@
+{
+  "recordedAt": "2026-12-27T21:39:40.890Z",
+  "testFile": "src/challenge",
+  "sourceSha256": "228211b45e488a6e77aa5240149624f731afa9212da9c9b5688ad57c6dec4ded",
+  "baselineArtifactSha256": "886faa988e62d7953600f0fa34b64e5a3ed025c0e52743b1810d85f72005554a",
+  "restoredArtifactSha256": "886faa988e62d7953600f0fa34b64e5a3ed025c0e52743b1810d85f72005554a",
+  "mutations": [
+    {
+      "name": "a game with a wrong prediction is won",
+      "file": "src/challenge/scenario-game.ts",
+      "artifactSha256": "173bd5c0ca2eeed24cc2a2511899dc75c1b9bb6acf65e4c45bf7965f64552d5c",
+      "failedTest": "is won only when every prediction is right"
+    },
+    {
+      "name": "a wrong prediction counts as right",
+      "file": "src/challenge/scenario-game.ts",
+      "artifactSha256": "2702078b26396eddc6d522b157ce1cb5f8013aa15f16c6aab8a11171b966b240",
+      "failedTest": "is won only when every prediction is right"
+    },
+    {
+      "name": "the attacker keeps only its last copy of storage",
+      "file": "src/challenge/who-can-read.ts",
+      "artifactSha256": "cb39564a63401ddbd28e5dcc063c774b031461704e6421b4f286cb389da146b8",
+      "failedTest": "reproduces every history that was worked out by hand, with real AES-GCM"
+    },
+    {
+      "name": "deleting a key also takes it from the attacker",
+      "file": "src/challenge/who-can-read.ts",
+      "artifactSha256": "c99eccdc4c59c9e5e64a8c28096326ed7123dade049c62ed29d0086b222077a1",
+      "failedTest": "reproduces every history that was worked out by hand, with real AES-GCM"
+    },
+    {
+      "name": "re-encryption leaves the stored copy unchanged",
+      "file": "src/challenge/who-can-read.ts",
+      "artifactSha256": "ea4f7a0052064a094d43242bfd152e3ea72dcb631a147e690e747fa8865bca92",
+      "failedTest": "reproduces every history that was worked out by hand, with real AES-GCM"
+    }
+  ],
+  "allKilled": true
+}

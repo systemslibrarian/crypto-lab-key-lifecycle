@@ -1,4 +1,5 @@
 import {mountJourney} from './journey.ts';
+import {mountKeyLifecycleChallenge} from './student-challenge.ts';
 import './styles.css';
 import {KeyLifecycle} from './lifecycle/model.ts';
 import {hex} from './crypto/aead.ts';
@@ -74,3 +75,6 @@ $('tamper').addEventListener('click', () => run(m => m.tamperTrial(), rejected =
 $('reset').addEventListener('click',()=>{model=new KeyLifecycle();$('attack-result').textContent='';$('explanation').textContent='Start by encrypting fictional records.';result('Reset complete','No keys or records persisted. Memory cleanup is not guaranteed secure erasure.');draw();});draw();
 
 mountJourney(root);
+
+// The panel stands outside #workbench, so a repaint of the lab never touches a student's program.
+mountKeyLifecycleChallenge(document.getElementById('challenge')!);

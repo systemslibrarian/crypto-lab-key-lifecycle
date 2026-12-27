@@ -6,6 +6,8 @@
 
 A browser-only incident-response demonstration using genuine WebCrypto AES-256-GCM. Encrypt three fictional library records with Key A, rotate future writes to Key B, give an attacker a real copy of Key A, and watch the attacker authenticate and decrypt an archived record. Keys and records are synthetic, created in browser memory, and never uploaded. This is not a production key manager.
 
+In the **Challenge**, students write a Python rule that predicts which archived records an attacker can still read after a longer history of rotations, re-encryptions, deletions and thefts. The lab then replays the history with real AES-256-GCM and lets the attacker try every key on every copy it took.
+
 ## Exhibits
 
 1. **Encrypt:** create three AES-GCM records with fresh 96-bit IVs, 128-bit tags, and record/epoch-bound additional authenticated data.
@@ -13,6 +15,30 @@ A browser-only incident-response demonstration using genuine WebCrypto AES-256-G
 3. **Compromise:** copy the original Key A and archived ciphertext, then actually decrypt and authenticate with the attacker-held key.
 4. **Respond:** re-encrypt the library's current copies, retire its reference to Key A, and check why the archived stolen snapshot remains exposed.
 5. **Tamper:** flip a ciphertext bit and require the genuine GCM decrypt to reject it; a missing old key is not misreported as an integrity success.
+6. **Challenge:** predict in Python which records the attacker can read, and measure how often all six predictions are right. See below.
+
+## Challenge: Predict What the Attacker Can Still Read
+
+The [Challenge panel](https://systemslibrarian.github.io/crypto-lab-key-lifecycle/#challenge) lets students write and run Python in the page. It has one exercise, at intermediate level.
+
+| The program receives | It must return |
+| --- | --- |
+| six record names and a history of `write`, `rotate`, `reencrypt`, `delete_key`, `steal_key` and `copy_storage` steps | a list of six answers, in the order of the records: `True` if the attacker can read the record at the end |
+
+A game is won only when all six answers agree with the lab. The lab computes no outcome before it has the answers. It then replays the history with the same AES-256-GCM code as the incident above, and the attacker tries every stolen key on every copy of storage that it took.
+
+| Program | Predicted wins | Why |
+| --- | --- | --- |
+| The worked solution | every game | A record can be read exactly when one copy and the key of that same copy were both taken. |
+| The starter, which answers `False` for every record | none | In every game at least two records can be read. |
+| A program that looks only at the copies in storage at the end | none | Every history has a record for which this gives the wrong answer. |
+| The best guess without the history | 1 in 50 | The answers are drawn first. The 50 lists with at least two `True` and two `False` are equally likely. |
+
+The page counts wins over 10 to 20 fresh games and shows the success rate with a 95% interval. An exception, a wrong return type or a timeout stops the run as an error and is never counted as a win. The result is about these histories only. It does not say how likely a theft is.
+
+The rules of the game are in `src/challenge/who-can-read.ts`. Python runs in the browser with Pyodide, which is served from this site and is loaded only after the first run.
+
+**Python kit.** The panel links to `key-lifecycle-python-kit.zip`, which plays the same game on your own computer. It needs Python 3.10 or newer and nothing else, so it seals the records with HMAC-SHA-256 instead of AES-GCM. Its source is in [`python/`](python/), with its own [README](python/README.md).
 
 ## Guided lifecycle path
 
@@ -47,6 +73,13 @@ Install with `npm ci`, run `npm test`, `npm run build`, and `npm run test:a11y` 
 ## Build & Verify
 
 The suite covers the NIST SP 800-38D all-zero AES-256-GCM known-answer tag, authenticated round trips, wrong keys, tag and AAD tampering, lifecycle transitions, captured-key decryption and missing-key failure. Playwright exercises the actual incident path and accessibility at desktop and mobile widths.
+
+The Challenge adds:
+
+- 11 unit tests: histories worked out by hand and replayed with real AES-GCM, the win and lose check, fresh histories, and every refused answer.
+- 14 tests of the Python kit, which run with `npm test` and need only Python 3.
+- 13 browser tests that run real Python in the page, with an axe check of the finished panel at three widths.
+- `npm run test:challenge-mutations`, which makes 5 deliberate mistakes in the rules, one at a time, and requires a named test to fail for each. The record is `mutation-evidence-challenge.json`.
 
 CI runs Vitest and Playwright, checks the production build, and refuses deployment on failures. After the Pages publish step, a fresh HTTP GET must return `deployment.json` identifying the exact `GITHUB_SHA` and GitHub repository, and a second GET must return HTML containing the app mount. The hosted source SHA is **deployed build identity evidence**, not a cryptographic security proof. Full negative-claim and mutation-test compliance remains subject to independent review.
 
