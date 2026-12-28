@@ -1,6 +1,6 @@
 import {expect,test,vi} from 'vitest';
 import {aadFor,copiedKey,newKey,open,seal,hex} from './aead.ts';
-test('NIST SP 800-38D, AES-256-GCM empty-plaintext authentication tag',async()=>{
+test('GCM specification of McGrew and Viega, test case 13: AES-256-GCM empty-plaintext authentication tag',async()=>{
  const key=await crypto.subtle.importKey('raw',new Uint8Array(32),{name:'AES-GCM'},false,['encrypt']);
  const tag=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv:new Uint8Array(12),tagLength:128},key,new Uint8Array(0)));
  expect(hex(tag)).toBe('530f8afbc74536b9a963b4f1c4cb738b');

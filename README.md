@@ -72,7 +72,7 @@ Install with `npm ci`, run `npm test`, `npm run build`, and `npm run test:a11y` 
 
 ## Build & Verify
 
-The suite covers the NIST SP 800-38D all-zero AES-256-GCM known-answer tag, authenticated round trips, wrong keys, tag and AAD tampering, lifecycle transitions, captured-key decryption and missing-key failure. Playwright exercises the actual incident path and accessibility at desktop and mobile widths.
+The suite covers the all-zero AES-256-GCM known-answer tag (test case 13 in McGrew and Viega's GCM specification), authenticated round trips, wrong keys, tag and AAD tampering, lifecycle transitions, captured-key decryption and missing-key failure. Playwright exercises the actual incident path and accessibility at desktop and mobile widths.
 
 The Challenge adds:
 
