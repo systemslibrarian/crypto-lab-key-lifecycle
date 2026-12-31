@@ -45,6 +45,12 @@ test.describe('Python Challenge, this lab', () => {
   test('a won game says what the attacker did, and the page shows the history it was about', async ({ page }) => {
     await page.goto('./#challenge');
     expect(await wins(page, SOLUTION, 10)).toBe(10);
+    // The trace shows the first six and last two steps of a long history, so a game whose
+    // copy_storage steps all fall in the elided middle cannot show one. Play more won games
+    // (each still has to be won) until the trace has one to show.
+    for (let extra = 0; extra < 6 && !(await page.locator('#student-trace').innerText()).includes('copy_storage'); extra += 1) {
+      expect(await wins(page, SOLUTION, 10)).toBe(10);
+    }
     await expect(page.locator('#student-trial')).toContainText('All 6 predictions are right');
     await expect(page.locator('#student-trial')).toContainText(/For example, record R6: The attacker (opened a copy|holds (a|no) copy) of R6/);
     const received = page.getByRole('region', { name: 'What your program received' });
